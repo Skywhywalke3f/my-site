@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стерилизаторы в парикмахерской</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111b20;font-family:Arial,sans-serif}
+    .presentation{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+    .slide{display:none;width:min(96vw,1600px);height:min(90vh,900px);object-fit:contain;box-shadow:0 18px 55px #000b;border-radius:5px}
+    .slide.visible{display:block}
+    .toolbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 13px;border-radius:12px;background:#17292fcc;color:#fff;z-index:5}
+    button{border:0;border-radius:7px;background:#2b525b;color:#fff;width:42px;height:34px;font-size:24px;cursor:pointer}
+    button:hover{background:#3d7079}
+    .number{min-width:65px;text-align:center;font-weight:bold;font-size:15px}
+    .help{position:fixed;top:15px;left:50%;transform:translateX(-50%);padding:7px 12px;border-radius:16px;background:#17292fcc;color:#cbdcda;font-size:12px;z-index:5}
+    .dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px}
+    .dots button{width:9px;height:9px;padding:0;border-radius:50%;background:#718b8e}
+    .dots button.active{background:#e5b451;box-shadow:0 0 0 3px #e5b45144}
+    @media(max-width:650px){.help,.dots{display:none}.slide{width:100vw;height:auto}.toolbar{bottom:8px}}
+  </style>
+</head>
+<body>
+  <main class="presentation" aria-label="Презентация">
+    <img class="slide visible" src="1_Sterilizatory-v-parikmaherskoj.png" alt="Слайд 1">
+    <img class="slide" src="2_Ot-kipyacheniya-k-kontroliruemoj-sterilizacii.png" alt="Слайд 2">
+    <img class="slide" src="Sterilizatory-v-parikmaherskoj.png" alt="Слайд 3">
+    <img class="slide" src="4_Ultrafioletovyj-sterilizator-myagkoe-obezzarazhivanie.png" alt="Слайд 4">
+    <img class="slide" src="5_Suhozharovoj-shkaf-sterilizaciya-goryachim-vozduhom.png" alt="Слайд 5">
+    <img class="slide" src="6_Sharikovyj-sterilizator-bystryj-nagrev-rabochej-zony.png" alt="Слайд 6">
+    <img class="slide" src="7_Chto-mozhno-sterilizovat-v-raznyh-apparatah.png" alt="Слайд 7">
+    <img class="slide" src="8_Pravilnaya-cepochka-obrabotki.png" alt="Слайд 8">
+    <img class="slide" src="9_Tehnika-bezopasnosti-mastera.png" alt="Слайд 9">
+    <img class="slide" src="10_Kak-vybrat-sterilizator-dlya-parikmaherskoj.png" alt="Слайд 10">
+  </main>
+  <div class="help">← → / пробел — листать · Home / End — начало и конец · F — полный экран</div>
+  <div class="dots" aria-label="Слайды"></div>
+  <div class="toolbar">
+    <button id="back" aria-label="Назад">‹</button>
+    <span class="number" aria-live="polite">1 / 10</span>
+    <button id="forward" aria-label="Вперёд">›</button>
+  </div>
+  <script>
+    const slides=[...document.querySelectorAll('.slide')];
+    const dots=document.querySelector('.dots');
+    const number=document.querySelector('.number');
+    let current=0;
+    slides.forEach((_,i)=>{const dot=document.createElement('button');dot.title='Слайд '+(i+1);dot.onclick=()=>show(i);dots.appendChild(dot)});
+    function show(index){current=(index+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('visible',i===current));[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===current));number.textContent=(current+1)+' / '+slides.length}
+    document.querySelector('#back').onclick=()=>show(current-1);
+    document.querySelector('#forward').onclick=()=>show(current+1);
+    document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key.toLowerCase()==='f')document.documentElement.requestFullscreen?.()});
+    show(0);
+  </script>
+</body>
+</html>
